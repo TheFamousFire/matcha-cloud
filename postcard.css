@@ -1,0 +1,23 @@
+.postFan{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;margin:-15% auto;perspective:900px}
+.postFan img,.postFan canvas{display:block;width:63%;grid-area:1/1;aspect-ratio:4/5;object-fit:cover;border:7px solid white;box-shadow:0 12px 25px #66394726;border-radius:16px;transition:rotate .45s,translate .45s}
+.postFan img{rotate:-14deg;translate:-22% 0}
+.postFan canvas{rotate:9deg;translate:13% 0}
+.postFan:hover canvas{rotate:3deg;translate:18% -3%}.postFan:hover img{rotate:-19deg;translate:-29% 0}
+dialog:has(.studio){width:min(980px,95vw);padding:clamp(22px,3vw,42px);max-height:94dvh}
+.studio{display:grid;grid-template-columns:48% 47%;gap:5%;align-items:center}
+.showCard{position:relative;display:grid;place-items:center;aspect-ratio:4/5;background:#fbe2e4;border-radius:21px;overflow:hidden;box-shadow:0 10px 24px #46342a1a}
+.showCard img{width:100%;height:auto;display:block}.studio [hidden]{display:none!important}
+.edit h3{margin:8px 0 16px;font-size:clamp(31px,3vw,44px)}
+.variants,.exports{display:flex;gap:8px;align-items:center}
+.variants button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #154e2426;border-radius:40px;padding:8px 10px;font-size:14px;font-weight:700;flex:1}
+.variants button[aria-pressed=true]{background:white;border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.variants i{display:inline-block;width:16px;height:16px;border-radius:50%}
+.edit label{display:block;font-size:14px;font-weight:700;margin:14px 0}
+.edit input,.edit select{display:block;border-radius:13px;width:100%;margin-top:4px;padding:10px 12px;font-weight:500;font-size:16px;background:#ffffffa8}
+.edit .btn{font-size:15px;flex:auto;padding:14px 10px}
+.edit button:disabled{opacity:.63;cursor:progress}#sendPic{background:#ffcadb;color:var(--g)}
+#savePic{font-weight:750;margin:14px 0 4px;text-decoration:underline;text-underline-offset:3px}
+.size{font-size:13px;opacity:.73;margin-left:10px}#picNote{font-size:14px;min-height:1.55em}
+@media(max-width:850px){.variants button{padding:7px 4px;font-size:13px}.edit .btn{font-size:14px}.edit small{letter-spacing:.04em}}
+@media(max-width:760px){dialog:has(.studio){width:min(96vw,460px);padding:16px 18px}.studio{display:flex;flex-direction:column;gap:15px}.showCard{width:min(70%,26dvh);border-radius:11px;flex-shrink:0}.edit{width:100%}.edit h3,.edit small{display:none}.edit label{margin:8px 0;font-size:13px}.edit input,.edit select{padding:8px 10px;margin-top:1px}.edit .btn{padding:12px 6px}#savePic{margin-top:10px;font-size:14px}#picNote{font-size:13px}.postFan{margin:-36px 0 5px}.postFan canvas,.postFan img{border-width:5px}.variants i{width:12px;height:12px}}
+@media(max-width:350px){.variants{gap:4px}.variants button{font-size:12px}.edit .btn{font-size:12px}}

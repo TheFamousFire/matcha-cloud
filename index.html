@@ -1,0 +1,49 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#b2dbfa"><title>Matcha Cloud • Matcha bar Bratislava</title><link rel="icon" href="cloud.svg"><link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css?v=4"><link rel="preload" as="image" href="berry.webp"><link rel="stylesheet" href="fun.css?v=4"><link rel="stylesheet" href="cloud.css?v=4"><meta name="description" content="Objav Matcha Cloud na Steinovom dvore v Bratislave. Vyber si matchu a vytvor obrázkovú pozvánku pre niekoho blízkeho."><link rel="stylesheet" href="postcard.css"></head>
+<body><svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14 2 8.5C2 2 9 2 12 6c3-4 10-4 10 2.5C22 14 12 21 12 21Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="spark" viewBox="0 0 40 56"><path fill="currentColor" stroke="none" d="M20 0Q22 26 40 28Q22 30 20 56Q18 30 0 28Q18 26 20 0"/></symbol>
+</defs></svg>
+<div class="hero" id="domov">
+<header><a href="#domov" class="brand"><img src="cloud.svg" alt="">matcha cloud</a>
+<nav><a href="#vnútri">U nás</a><a href="#menu">Menu</a><a href="#kviz">Matcha kvíz</a><a href="#hry">Hry</a><a href="#pozvanka">Pozvánka</a><a href="#kontakt">Kontakt</a></nav>
+<div class="actions"><button id="badges" aria-label="Album nálepiek"><svg viewBox="0 0 24 24"><path d="M21.5 12q-1 5-9 10a10 10 0 1 1 9-10Z"/><path d="M12.5 22q-2-12 9-10M7 9v1m6-3v1m-6 5q2 2 4 0"/></svg><i></i></button><button aria-label="Obľúbené" id="saved"><svg><use href="#heart"/></svg><b></b></button><a class="btn wolt">Objednať <svg class="up"><use href="#arrow"/></svg></a><button aria-label="Navigácia" id="burger" aria-expanded="false">☰</button></div></header>
+<div class="dust" aria-hidden="true"></div><div class="puffs" aria-hidden="true"><i></i><i></i><i></i></div><main><div class="copy">
+<a class="location" href="#kontakt"><svg><use href="#pin"/></svg>Steinov dvor 1, Bratislava</a>
+<h1>Matcha<br>Cloud<svg class="stars" viewBox="0 0 90 100"><use href="#spark" width="57" height="80" y="12"/><use href="#spark" x="55" width="31" height="46"/></svg></h1>
+<p>Príď na jahodovú matchu, odfoť sa pri neóne a vyzvi kamoša na pexeso.</p>
+<div class="buttons"><a class="btn" href="#menu">Objav menu <svg class="down"><use href="#arrow"/></svg></a><a class="quizlink" href="#vnútri">Nazri dnu<svg viewBox="0 0 155 10"><path d="M2 7Q63 -2 152 6" stroke-width="3"/></svg></a></div>
+</div>
+<div class="show"><div class="stage">
+<button class="product" aria-label="Detail nápoja"><img src="berry.webp" alt="Jahodová matcha"></button>
+<svg class="glints" viewBox="0 0 500 500"><use href="#spark" x="405" y="67" width="38" height="58"/><use href="#spark" x="440" y="52" width="19" height="33"/><use href="#spark" x="42" y="273" width="32" height="48"/><use href="#spark" x="25" y="262" width="16" height="24"/><path d="M355 34q11 -13 14 -23m1 39q19 -16 33 -17M97 453l-17 19m6-36-26 8" stroke-width="5"/></svg>
+<button class="mascot" aria-label="Chyť obláčik"><img src="mochi.webp" alt=""><span class="hand">Hráme?</span></button>
+</div>
+<div class="slider"><button class="circle prev" aria-label="Predchádzajúci nápoj"><svg class="left"><use href="#arrow"/></svg></button><button class="flavor" aria-live="polite"></button><button class="circle next" aria-label="Ďalší nápoj"><svg><use href="#arrow"/></svg></button></div>
+</div></main></div>
+<div class="edge"></div>
+<section id="vnútri">
+<div class="hello"><div><small>Steinov dvor 1 · Bratislava</small><h2>Poď na chvíľu dnu.</h2></div><span class="hand">Ťukni na srdiečka ♡</span></div>
+<div class="tour">
+<div class="room"><img src="interior.webp" alt="Zelené stolíky pri okne, neón a veľké oblúkové zrkadlo v Matcha Cloud">
+<button aria-label="Miesto pri okne" data-spot="0" style="left:29%;top:51%">♥</button>
+<button aria-label="Ružový neón" data-spot="1" style="left:56%;top:31%">♥</button>
+<button aria-label="Zrkadlá" data-spot="2" style="left:82%;top:48%">♥</button>
+<button aria-label="Stôl pre dvoch" data-spot="3" style="left:33%;top:80%">♥</button>
+</div>
+<div class="story" aria-live="polite"><div id="spot"></div><div class="row"><button id="backSpot" class="circle" aria-label="Predošlé miesto">←</button><span id="counter"></span><button id="nextSpot" class="circle" aria-label="Ďalšie miesto">→</button></div></div>
+</div>
+<div class="plan" id="pozvanka"><button class="postFan" aria-label="Otvoriť obrázkovú pozvánku"><img src="place2.webp" alt="Ľadová matcha pod neónom" loading="lazy"><canvas width="1080" height="1350"></canvas></button>
+<div><small>Prvý krok k rande</small><h2>Ideme spolu?</h2><p>Vyber príchuť, pridaj meno a čas. Pošli obrázkovú pozvánku aj s trasou niekomu, koho už dlho chceš vidieť.</p><button id="invite" class="btn">Vytvoriť pozvánku <svg><use href="#heart"/></svg></button></div></div>
+</section>
+<section id="menu"><div class="line"><div><small>Matcha bar • Bratislava</small><h2>Naše menu</h2></div><input type="search" placeholder="Hľadať v menu…" aria-label="Hľadať v menu"></div>
+<div class="filters"></div><div class="cards"></div><button class="btn more">Zobraziť viac</button><p class="note">Ceny podľa ponuky na Wolte. V prevádzke sa môžu líšiť.</p></section>
+<div class="pink"><section id="kviz"><div class="art"><img src="classic.webp" alt="" loading="lazy"></div><div id="question"></div></section></div>
+<div class="arcade"><section id="hry"><div><small>Cloud Arcade · hry na webe</small><h2>Chytíš ma?</h2><p>Som Môčik. Máš 15 sekúnd, aby si ma chytil čo najviackrát. Ak ste dvaja, skúste aj pexeso na jednom telefóne.</p><button id="play" class="btn">Chyť obláčik <svg><use href="#arrow"/></svg></button><div class="modes"><button class="choice" id="duo">Pexeso pre dvoch</button><button class="choice" id="solo">Sólo pexeso</button></div></div><button class="bigtoy" aria-label="Hrať Chyť obláčik"><img src="mochi.webp" alt="Môčik s ružovými slúchadlami"></button></section></div>
+<div class="collect"><button id="album"><span class="mini"></span><span><small>Môj album</small><strong>Zbieraj nálepky</strong></span><span id="amount"></span> <svg><use href="#arrow"/></svg></button></div><section id="pribeh"><div><small>Náš príbeh</small><h2>Začalo sa to<br>v kabelke.</h2><p>Dve kamarátky, jedna spoločná láska k matchi. Keď sme v meste nevedeli nájsť kombináciu podľa nášho gusta, nosili sme si v kabelkách vlastné sirupy.</p><p>V septembri 2025 sme si na Steinovom dvore otvorili Matcha Cloud. Dnes si tu môžeš dať svoju klasiku alebo s nami objaviť, ako chutí matcha s ovocím, kokosovou vodou či škoricou.</p><a class="btn ig">@matchacloud.ba ↗</a></div><div class="photos"><img loading="lazy" src="place1.webp" alt="Sladká dobrota na zelenom stole v Matcha Cloud"><img loading="lazy" src="cover.webp" alt="Výber nápojov Matcha Cloud"></div></section>
+<div class="gift"><img src="cloud.svg" alt=""><h3>Matcha ako darček?</h3><a class="ig">Spýtaj sa na poukážku ↗</a></div>
+<section id="kontakt"><div id="map"><a class="directions">Steinov dvor 1 • Otvoriť mapu ↗</a></div><div><small id="status"></small><h2>Zastav sa.</h2><h3>Steinov dvor 1</h3>811 07 Bratislava<div class="hours"><div>Pondelok – Piatok <b>9:00 – 18:00</b></div><div>Sobota – Nedeľa <b>10:00 – 18:00</b></div></div><a class="btn directions">Navigovať ↗</a> <a class="tel" href="tel:+421911244244">+421 911 244 244</a></div></section>
+<footer><a href="#domov" class="brand"><img src="cloud.svg" alt="">matcha cloud</a><span>Matcha Company s. r. o. · IČO 52002675</span><button id="info">Neoficiálny návrh · Zdroje</button><a href="#domov">Hore ↑</a></footer>
+<dialog><button class="close circle" aria-label="Zavrieť">×</button><article></article></dialog>
+<script src="leaflet.js"></script><script src="data.js"></script><script src="app.js?v=4"></script><script src="fun.js?v=4"></script><script src="cloud.js?v=4"></script><script src="postcard.js"></script></body></html>
