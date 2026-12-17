@@ -23,8 +23,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  stage.onpointerleave=()=>prod.style.transform=''
 }
 const cats=['Horúca matcha','Ľadová matcha','Proteínové','Koláče','Špeciály','Limonády','Káva'],order=[24,39,8,12,7,41,36,35,...drinks.map((_,i)=>i).filter(i=>![24,39,8,12,7,41,36,35].includes(i))],search=$('input'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+let storageWorks=true
+function loadGame(k){try{return JSON.parse(localStorage.getItem('mc-'+k))}catch{return null}}
+function storeGame(k,v){try{if(v===null)localStorage.removeItem('mc-'+k);else localStorage.setItem('mc-'+k,JSON.stringify(v))}catch{storageWorks=false}}
+function activeRound(name){try{if(name)sessionStorage.setItem('mc-active',name);else sessionStorage.removeItem('mc-active')}catch{}}
 let fav=[],cat=-1,limit=8
-try{fav=JSON.parse(localStorage.mcFav||'[]')}catch{}
+try{const f=JSON.parse(localStorage.mcFav||'[]');if(Array.isArray(f))fav=f.filter(i=>Number.isInteger(i)&&drinks[i])}catch{}
 function render(){
  $('#saved b').textContent=fav.length||''
  $('.filters').innerHTML=[-1,1,0,2,4,5,6,3,-2].map(c=>'<button data-c="'+c+'" class="'+(cat===c?'on':'')+'" aria-pressed="'+(cat===c)+'">'+(cats[c]||(c===-1?'Všetko':'♡ Obľúbené'))+'</button>').join('')
@@ -56,7 +60,7 @@ const dialog=$('dialog'),article=$('article')
 function modal(html){article.innerHTML=html;dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden'}
 $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog&&e.target.closest('article')===null){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
-dialog.onclose=()=>{document.body.style.overflow='';clearInterval(timer)}
+dialog.onclose=()=>{activeRound(null);document.body.style.overflow='';clearInterval(timer)}
 function detail(i){
  let x=drinks[i]
  modal('<div class="detailgrid"><div class="detailpic"><img src="'+i+'.webp" alt="'+x.n+'"></div><div><small>'+cats[x.c]+'</small><h3>'+x.n+'</h3><p>'+x.d.replace(/\n/g,'<br>')+'</p>'+x.o.map(k=>'<label>'+['Mlieko','Veľkosť','Obal','Príchuť navyše','Extra shot'][k]+'<select>'+extras[k].map(([n,p])=>'<option value="'+p+'">'+(k===1?n.split(',')[0]:k===0&&!p?'klasické mlieko':n)+(p?' (+'+money(p)+')':'')+'</option>').join('')+'</select></label>').join('')+'<a class="btn" target="_blank" rel="noopener" href="'+wolt+'">Menu na Wolte ↗ <b id="total"></b></a><p class="note">Orientačná cena bez dopravy a servisných poplatkov. Produkt a úpravy vyber znova na Wolte. Pred objednaním si over alergény.</p></div></div>')
@@ -65,12 +69,12 @@ function detail(i){
 const question=$('#question'),questions=[['Na čo máš chuť?','Niečo ľadové','Niečo teplé'],['Ktorá chuť ťa láka?','Ovocná','Krémová','Čistá matcha'],['A čo ešte?','Klasiku','Prekvapenie']],answers=[24,39,8,41,12,19,20,13,0,7,14,1]
 let step=0,key=0
 function quiz(){
+ storeGame('quiz',{step,key})
  const done=step===3,i=answers[key],x=drinks[i];if(done)earn(2)
  question.innerHTML='<small>'+(done?'Tvoja matcha':'Matcha kvíz • 0'+(step+1)+' / 03')+'</small><h2>'+(done?x.n:questions[step][0])+'</h2>'+(done?'<p>'+cats[x.c]+' · '+money(x.p)+'</p><button class="btn">Pozrieť detail →</button>':questions[step].slice(1).map((a,j)=>'<button class="choice" data-v="'+j+'">'+a+'</button>').join(''))+(step?'<br><button class="reset">Skúsiť znova</button>':'')
  $('.art').innerHTML=done?'<div class="detailpic"><img src="'+i+'.webp" alt="'+x.n+'"></div>':'<img loading="lazy" src="'+pics[[2,0,1][step]]+'.webp" alt="">'
  question.onclick=e=>{const b=e.target;if(b.classList.contains('reset')){step=key=0}else if(b.classList.contains('choice')){key=key*(questions[step].length-1)+Number(b.dataset.v);step++}else if(b.matches('.btn'))return detail(i);else return;quiz()}
 }
-quiz()
 function hours(){
  let now=new Date(),day=new Intl.DateTimeFormat('en',{weekday:'short',timeZone:'Europe/Bratislava'}).format(now),h=+new Intl.DateTimeFormat('sk',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Bratislava'}).format(now).match(/\d+/)[0],from=['Sat','Sun'].includes(day)?10:9
  $('#status').textContent=h>=from&&h<18?'● Otvorené do 18:00':h<from?'Otvoríme o '+from+':00':'Dnes už zatvorené'
